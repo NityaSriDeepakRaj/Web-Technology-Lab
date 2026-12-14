@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Achievements | Nitya Sri Deepak Raj</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#14f2b0',
+            dark: '#2d2d2d',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    .achievement-card {
+      transition: all 0.3s ease;
+    }
+    .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 1023px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .achievement-card {
+        width: 100%;
+        margin-bottom: 1.5rem;
+      }
+      .achievement-image {
+        width: 100%;
+        height: auto;
+      }
+      .achievement-content {
+        padding: 1.25rem;
+      }
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: #00BFA6;
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 999;
+    }
+    
+    .overlay.active {
+      display: block;
+    }
+    
+    @media (max-width: 767px) {
+      .achievement-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .achievement-date {
+        margin-top: 0.5rem;
+      }
+      .achievement-description {
+        padding: 0.75rem 0;
+      }
+    }
+  </style>
+</head>
+<body class="relative">
+  <button class="mobile-menu-btn" id="mobileMenuBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-placeholder">
+        <img src="certificates/logo.png" alt="Logo">
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Me</a></li>
+        <li><a href="education.html" class="nav-link">Education</a></li>
+        <li><a href="experience.html" class="nav-link">Experience</a></li>
+        <li><a href="achievements.html" class="nav-link active">Achievements</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        <li><a href="certifications.html" class="nav-link">Certifications</a></li>
+        <li><a href="contact.html" class="nav-link">Contact Me</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://www.linkedin.com/in/nitya-sri-deepak-raj-ba5911311/" class="sidebar-icon" target="_blank" aria-label="LinkedIn">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.381-1.563 2.844-1.563 3.042 0 3.604 2.003 3.604 4.605v5.591z"/></svg>
+      </a>
+      <a href="https://github.com/NityaSriDeepakRaj" class="sidebar-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.371.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576 4.765-1.588 8.199-6.084 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="https://leetcode.com/u/NityaSriDeepakRaj/" class="sidebar-icon" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.674 2.609c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.907l-2.674-2.636c-.425-.416-1.432-1.185-2.809-1.185-1.378 0-2.813.93-3.76 1.89l-4.32 4.38c-.9.903-1.366 2.026-1.366 3.206s.465 2.304 1.366 3.206l4.32 4.38c.947.957 2.382 1.89 3.76 1.89s2.384-.93 3.809-1.89l2.674-2.636c.514-.52.496-1.37-.039-1.906-.535-.534-1.386-.553-1.9-.04z"/><path d="M20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"/></svg>
+      </a>
+    </div>
+    <button class="sidebar-toggle" aria-label="Toggle Sidebar">
+      <span></span><span></span><span></span>
+    </button>
+  </aside>
+  <main class="main-content">
+    <div class="container mx-auto px-4 py-8">
+    <section id="achievements" class="section active">
+      <h2>Achievements</h2>
+      <div class="education-cards">
+        <!-- Achievement Card 1 -->
+         <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/hackertown.jpeg" alt="Hackathon" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>HACKERTOWN 24-Hour Hackathon</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">BMS College of Engineering</div>
+            <p class="edu-description">Secured 2nd place in HackerTown, a 24-Hour National Level hackathon showcasing our exceptional skills in IOT and machine learning.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2026</span>
+              <span class="edu-gpa">2nd Place</span>
+            </div>
+          </div>
+        </div>
+        <!-- Achievement Card 2 -->
+         <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/hackademia1.jpg" alt="Hackathon" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>HACKADEMIA 24-Hour Hackathon</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">National College</div>
+            <p class="edu-description">Secured 2nd place in Hackademia, a 24-Hour National Level hackathon showcasing our exceptional skills in AI and machine learning.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2025</span>
+              <span class="edu-gpa">2nd Place</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/NMIT Designathon.jpeg" alt="Hackathon" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>Sparklab National Level Designathon</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">Nitte Meenakshi Institute of Technology</div>
+            <p class="edu-description">Secured 3rd place in the NMIT Designathon, showcasing strong UI/UX design skills through a Figma-based prototype.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2025</span>
+              <span class="edu-gpa">3rd Place</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/Ideathon 2.0.jpeg" alt="Hackathon" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>Ideathon 2.0</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">Bangalore Institute of Technology</div>
+            <p class="edu-description">Secured Best Problem Statement award for our idea, a privacy-first medical imaging tool and visualization tool.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2026</span>
+              <span class="edu-gpa">2nd Runner up</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/iot project.jpeg" alt="Hackathon" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>IoT Project Exhibition</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">Bangalore Institute of Technology</div>
+            <p class="edu-description">Presented Morse Transcoder - A project that demonstrates wireless communication using infrared technology.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2025</span>
+              <span class="edu-gpa">3rd Place</span>
+            </div>
+          </div>
+        </div>
+        <!-- Achievement Card 2 -->
+        <div class="edu-card equal-spacing">
+          <div class="edu-card-left">
+            <!-- Image removed -->
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>Ideaverse</h3>
+              <div class="edu-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+            </div>
+            <div class="edu-institution">Bangalore Institute of Technology</div>
+            <p class="edu-description">An idea pitching competition where we were selected as one among the top finalists.</p>
+            <div class="edu-footer">
+              <span class="edu-duration">2025</span>
+              <span class="edu-gpa">Runner Up</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="mt-16">Open Source Contributions</h2>
+
+        <div class="edu-card">
+          <div class="edu-card-left">
+            <img src="certificates/Hacktoberfest.jpeg" alt="Hacktoberfest Open Source Contribution" class="edu-image">
+          </div>
+          <div class="edu-card-right">
+            <div class="edu-header">
+              <h3>Hacktoberfest Open Source Contributor</h3>
+              <div class="edu-icon">
+                <i class="fab fa-github"></i>
+              </div>
+            </div>
+            <div class="edu-institution">GitHub | Hacktoberfest</div>
+            <p class="edu-description">Recognized as a top contributor during Hacktoberfest for actively contributing to open-source projects and earning official rewards.</p>
+            <a href="https://www.holopin.io/@nityasrideepakraj#badges" class="project-link">View Badges</a>
+            <div class="edu-footer">
+              <span class="edu-duration">2025</span>
+              <span class="edu-gpa">Top Contributor 🎖️</span>
+            </div>
+          </div>
+        </div>
+    </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      
+      function toggleMenu() {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+      }
+      
+      mobileMenuBtn.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', toggleMenu);
+      
+      // Close menu when clicking on nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            toggleMenu();
+          }
+        });
+      });
+      
+      // Handle window resize
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        document.body.classList.add('resize-animation-stopper');
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          document.body.classList.remove('resize-animation-stopper');
+        }, 400);
+        
+        if (window.innerWidth >= 1024) {
+          sidebar.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
